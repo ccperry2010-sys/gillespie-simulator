@@ -1,0 +1,6 @@
+; monte_dll.def : Declares the module parameters for the DLL.
+
+LIBRARY      "monte_dll"
+
+EXPORTS
+    ; Explicit exports can go here

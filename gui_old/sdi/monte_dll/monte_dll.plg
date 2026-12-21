@@ -1,0 +1,108 @@
+<html>
+<body>
+<pre>
+<h1>Build Log</h1>
+<h3>
+--------------------Configuration: monte_dll - Win32 Debug--------------------
+</h3>
+<h3>Command Lines</h3>
+Creating command line "rc.exe /l 0x409 /fo"Debug/monte_dll.res" /d "_DEBUG" /d "_AFXDLL" "C:\CHRIS\VC_6 SIM\gui_old\sdi\monte_dll\monte_dll.rc"" 
+Creating temporary file "C:\DOCUME~1\Chris\LOCALS~1\Temp\RSP512.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_WINDLL" /D "_AFXDLL" /D "_MBCS" /D "_USRDLL" /Fp"Debug/monte_dll.pch" /Yu"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\cppbits.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\DrData.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\DrReaction.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\MatrixEx.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\MMXRand.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\sdi\monte_dll\monte_dll.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\PrtyQ.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\T_rand.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\Test_5b.cpp"
+"C:\CHRIS\VC_6 SIM\gui_old\Monte\TrData.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\Chris\LOCALS~1\Temp\RSP512.tmp" 
+Creating temporary file "C:\DOCUME~1\Chris\LOCALS~1\Temp\RSP513.tmp" with contents
+[
+/nologo /MDd /W3 /Gm /GX /ZI /Od /D "WIN32" /D "_DEBUG" /D "_WINDOWS" /D "_WINDLL" /D "_AFXDLL" /D "_MBCS" /D "_USRDLL" /Fp"Debug/monte_dll.pch" /Yc"stdafx.h" /Fo"Debug/" /Fd"Debug/" /FD /GZ /c 
+"C:\CHRIS\VC_6 SIM\gui_old\sdi\monte_dll\StdAfx.cpp"
+]
+Creating command line "cl.exe @C:\DOCUME~1\Chris\LOCALS~1\Temp\RSP513.tmp" 
+Creating temporary file "C:\DOCUME~1\Chris\LOCALS~1\Temp\RSP514.tmp" with contents
+[
+/nologo /subsystem:windows /dll /incremental:yes /pdb:"Debug/monte_dll.pdb" /debug /machine:I386 /def:".\monte_dll.def" /out:"Debug/monte_dll.dll" /implib:"Debug/monte_dll.lib" /pdbtype:sept 
+".\Debug\cppbits.obj"
+".\Debug\DrData.obj"
+".\Debug\DrReaction.obj"
+".\Debug\MatrixEx.obj"
+".\Debug\MMXRand.obj"
+".\Debug\monte_dll.obj"
+".\Debug\PrtyQ.obj"
+".\Debug\Reaction.obj"
+".\Debug\StdAfx.obj"
+".\Debug\T_rand.obj"
+".\Debug\Test_5b.obj"
+".\Debug\TrData.obj"
+".\Debug\monte_dll.res"
+]
+Creating command line "link.exe @C:\DOCUME~1\Chris\LOCALS~1\Temp\RSP514.tmp"
+<h3>Output Window</h3>
+Compiling resources...
+Compiling...
+StdAfx.cpp
+Compiling...
+cppbits.cpp
+DrData.cpp
+c:\program files\microsoft visual studio\vc98\include\vector(39) : warning C4786: 'std::reverse_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const *,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const *,int>' : identifier was truncated to '255' characters in the debug information
+        c:\program files\microsoft visual studio\vc98\include\vector(39) : while compiling class-template member function '__thiscall std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >(const std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > &)'
+c:\program files\microsoft visual studio\vc98\include\vector(39) : warning C4786: 'std::reverse_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,int>' : identifier was truncated to '255' characters in the debug information
+        c:\program files\microsoft visual studio\vc98\include\vector(39) : while compiling class-template member function '__thiscall std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >(const std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > &)'
+DrReaction.cpp
+MatrixEx.cpp
+MMXRand.cpp
+monte_dll.cpp
+PrtyQ.cpp
+Reaction.cpp
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: 'std::reverse_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const *,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const *,int>' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: 'std::reverse_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,int>' : identifier was truncated to '255' characters in the debug information
+T_rand.cpp
+Test_5b.cpp
+TrData.cpp
+c:\program files\microsoft visual studio\vc98\include\vector(114) : warning C4786: 'std::reverse_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const *,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > const *,int>' : identifier was truncated to '255' characters in the debug information
+        c:\program files\microsoft visual studio\vc98\include\vector(114) : while compiling class-template member function 'unsigned int __thiscall std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::size(void) const'
+c:\program files\microsoft visual studio\vc98\include\vector(114) : warning C4786: 'std::reverse_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::basic_string<char,std::char_traits<char>,std::allocator<char> > &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > *,int>' : identifier was truncated to '255' characters in the debug information
+        c:\program files\microsoft visual studio\vc98\include\vector(114) : while compiling class-template member function 'unsigned int __thiscall std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::size(void) const'
+Generating Code...
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(168) : warning C4786: '__unwindfunclet$?parse@Reaction@@UAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z$5' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(168) : warning C4786: '__unwindfunclet$?parse@Reaction@@UAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z$4' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(168) : warning C4786: '__unwindfunclet$?parse@Reaction@@UAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z$3' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(168) : warning C4786: '__unwindfunclet$?parse@Reaction@@UAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z$2' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(168) : warning C4786: '__unwindfunclet$?parse@Reaction@@UAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z$1' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(168) : warning C4786: '__unwindfunclet$?parse@Reaction@@UAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@@Z$0' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__ehhandler$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$10' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$9' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$8' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$7' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$6' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$5' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$4' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$3' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$2' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$1' : identifier was truncated to '255' characters in the debug information
+C:\CHRIS\VC_6 SIM\gui_old\Monte\Reaction.cpp(253) : warning C4786: '__unwindfunclet$?parseRxn@Reaction@@IAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@3@AAV?$vector@HV?$allocator@H@std@@@3@2@Z$0' : identifier was truncated to '255' characters in the debug information
+c:\program files\microsoft visual studio\vc98\include\vector(39) : warning C4786: 'std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >' : identifier was truncated to '255' characters in the debug information
+c:\program files\microsoft visual studio\vc98\include\vector(60) : warning C4786: 'std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::~vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >' : identifier was truncated to '255' characters in the debug information
+c:\program files\microsoft visual studio\vc98\include\vector(39) : warning C4786: 'std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >' : identifier was truncated to '255' characters in the debug information
+c:\program files\microsoft visual studio\vc98\include\vector(60) : warning C4786: 'std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::~vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >' : identifier was truncated to '255' characters in the debug information
+Linking...
+   Creating library Debug/monte_dll.lib and object Debug/monte_dll.exp
+
+
+
+<h3>Results</h3>
+monte_dll.dll - 0 error(s), 28 warning(s)
+</pre>
+</body>
+</html>

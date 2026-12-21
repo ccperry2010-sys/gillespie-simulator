@@ -1,0 +1,36 @@
+rxn_sp
+3 4
+
+
+initial_parm
+10
+10
+end
+
+
+
+initial_conditions
+A	1e2
+B	0
+C	0
+D	0
+end
+
+
+
+rate_constant
+1
+2
+3
+end
+
+
+
+reaction
+A -> B
+B -> C
+C -> D
+
+end
+
+        

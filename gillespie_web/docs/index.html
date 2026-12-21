@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help — Gillespie / Next Reaction Simulator</title>
+  <style>
+    :root { --ink:#172033; --muted:#64748b; --line:#dde3ee; --accent:#4f46e5; --soft:#eef2ff; --bg:#f8fafc; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#fff; }
+    header { background:linear-gradient(120deg,#1e1b4b,#3730a3); color:#fff; padding:22px 32px; }
+    header h1 { margin:0 0 4px; font-size:20px; }
+    header p { margin:0; color:#c7d2fe; font-size:13px; }
+    header a { color:#fff; }
+    .wrap { display:grid; grid-template-columns:230px minmax(0,1fr); gap:32px; max-width:1280px; margin:0 auto; padding:28px 32px 64px; }
+    nav { position:sticky; top:20px; align-self:start; font-size:13px; }
+    nav h2 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; }
+    nav a { display:block; padding:5px 9px; border-radius:6px; color:#475569; text-decoration:none; }
+    nav a:hover { background:var(--soft); color:var(--accent); }
+    nav .group { margin-top:16px; }
+    main { min-width:0; }
+    section { margin-bottom:40px; scroll-margin-top:20px; }
+    h2 { font-size:19px; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+    h3 { font-size:15px; margin:22px 0 8px; }
+    p { margin:8px 0; }
+    code { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12.5px; background:var(--bg); border:1px solid var(--line); border-radius:4px; padding:1px 5px; }
+    pre { background:#0f172a; color:#e2e8f0; padding:14px 16px; border-radius:9px; overflow:auto; font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace; }
+    pre code { background:none; border:0; padding:0; color:inherit; }
+    table { border-collapse:collapse; width:100%; margin:10px 0; font-size:13px; }
+    th,td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--bg); color:#475569; font-size:12px; }
+    tr:nth-child(even) td { background:#fcfdff; }
+    .note { background:var(--soft); border-left:3px solid var(--accent); padding:10px 14px; border-radius:0 7px 7px 0; margin:14px 0; }
+    .card { border:1px solid var(--line); border-radius:9px; padding:12px 16px; margin:12px 0; }
+    .card h3 { margin-top:0; }
+    ul { margin:8px 0; padding-left:22px; }
+    li { margin:4px 0; }
+    a { color:var(--accent); }
+    .small { color:var(--muted); font-size:12px; }
+    @media (max-width:820px) { .wrap { grid-template-columns:1fr; } nav { position:static; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Help &amp; Reference</h1>
+  <p>Gillespie / Next Reaction Simulator — browser edition &middot; <a href="../index.html">Back to the app</a></p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <h2>Contents</h2>
+    <a href="#overview">Overview</a>
+    <a href="#algorithms">Algorithms</a>
+    <a href="#structure">Code structure</a>
+    <a href="#api">Class &amp; function reference</a>
+    <a href="#format">Input format</a>
+    <a href="#repro">Reproducibility</a>
+    <div class="group">
+      <h2>Full documents</h2>
+      <a href="algorithms.md">algorithms.md</a>
+      <a href="architecture.md">architecture.md</a>
+      <a href="api-reference.md">api-reference.md</a>
+      <a href="input-format.md">input-format.md</a>
+      <a href="README.md">Documentation index</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <h2>Overview</h2>
+      <p>This application simulates stochastic chemical reaction networks. Open
+      <code>index.html</code> directly in a browser — no Python, server or
+      installation is required. You can either paste a file in the original
+      <code>testdata.txt</code> format or build a network interactively with the
+      <em>Reaction builder</em> tab.</p>
+      <p>Two simulation algorithms are available: the <strong>Gillespie direct
+      method</strong> and the <strong>Gibson–Bruck next reaction method</strong>.
+      Multiple Monte-Carlo cycles can be averaged (mean ± standard deviation),
+      plotted and downloaded as tab-separated text.</p>
+      <div class="note">Everything runs locally in the page. The JavaScript
+      code is a direct port of the Python modules in the parent project, and the
+      seeded random generator reproduces Python's results exactly.</div>
+    </section>
+
+    <section id="algorithms">
+      <h2>Algorithms</h2>
+
+      <h3>Propensity functions</h3>
+      <p>The propensity <code>a_j(x,T)</code> is the probability per unit time
+      that reaction <code>j</code> fires. It is the rate constant times one
+      factor per reactant:</p>
+      <pre><code>a_j = k_j(T) * Π_reactants f(x_i, c_i)
+
+integer c :  f(x,c) = x(x-1)...(x-c+1) / c!   (mass action)
+fractional:  f(x,c) = x^c                      (power law)
+c = 0     :  f(x,c) = 1                        (zeroth order)
+x &lt; c    :  f(x,c) = 0                        (impossible)
+
+k_j(T) = mu_j * exp(-Ea_j / T)   when v_constant is used
+T(t)   = T0 + beta * t           optional linear temperature ramp</code></pre>
+      <p>Firing a reaction subtracts each reactant coefficient and adds each
+      product coefficient; the state changes only when every reactant has
+      enough material.</p>
+
+      <h3>Gillespie direct method</h3>
+      <ol>
+        <li>Compute all propensities and their total <code>A0</code>.</li>
+        <li>Draw the waiting time <code>τ = (1/A0) ln(1/r1)</code>.</li>
+        <li>Choose reaction <code>j</code> where the cumulative sum of
+            propensities first reaches <code>r2 * A0</code>.</li>
+        <li>Record the state at every output grid point passed by the event,
+            then apply the reaction and repeat.</li>
+      </ol>
+      <p>When <code>A0 = 0</code> the system is absorbed: the remaining grid is
+      filled with the final state instead of dividing by zero.</p>
+
+      <h3>Gibson–Bruck next reaction method</h3>
+      <p>Each reaction keeps a <em>putative firing time</em> in a min-heap. The
+      dependency graph links a fired reaction to the reactions whose reactants
+      it can affect. After a firing:</p>
+      <ul>
+        <li>the fired reaction gets a fresh random time;</li>
+        <li>each dependent reaction is rescheduled with
+            <code>τ_new = t_in + (a_old/a_new)(τ_old - t_in)</code>, reusing its
+            old random number; if its new propensity is zero, its time becomes
+            infinity;</li>
+        <li>stale heap entries are discarded by lazy deletion.</li>
+      </ul>
+      <p>This avoids recomputing every propensity at each event. Both
+      algorithms sample the state on the same fixed grid, so their output files
+      have the same layout.</p>
+
+      <h3>Averaging</h3>
+      <p>Cycles are split wherever the time column restarts at zero. For every
+      grid point and species, the app computes the mean and the population
+      standard deviation across cycles:</p>
+      <pre><code>mean  = (1/C) Σ x_c
+sigma = sqrt( (1/C) Σ (x_c - mean)^2 )</code></pre>
+      <p>The averaged file interleaves columns as
+      <code>time, temp, A, A_sigma, B, B_sigma, ...</code>, and the plot draws
+      mean curves with ±1 σ error bars.</p>
+
+      <h3>Random numbers</h3>
+      <p>The browser uses a port of CPython's <code>random.Random</code>
+      (MT19937): integer seeds are split into 32-bit words and mixed with
+      <code>init_by_array</code>, and two tempered words form a 53-bit float.
+      This is why the same seed, method and input produce identical output in
+      Python and in the browser.</p>
+    </section>
+
+    <section id="structure">
+      <h2>Code structure</h2>
+      <pre><code>gillespie_web/
+├── index.html          UI markup and script load order
+├── css/styles.css      responsive layout and styling
+├── js/
+│   ├── rng.js          seeded MT19937
+│   ├── model.js        Reaction / Network, stoichiometric parsing
+│   ├── parser.js       input file parser
+│   ├── ssa.js          simulation generators and run drivers
+│   ├── average.js      cycle splitting, mean/sigma, TSV export
+│   ├── chart.js        SVG plotting
+│   └── app.js          UI wiring, examples, downloads
+└── docs/               these help files</code></pre>
+
+      <p>Scripts are ordinary <code>&lt;script&gt;</code> tags loaded in
+      dependency order (not ES modules), so opening the page from a
+      <code>file://</code> URL works. Each file is an IIFE that publishes its
+      API on the <code>window.GA</code> namespace:</p>
+
+      <table>
+        <tr><th>Namespace</th><th>File</th><th>Responsibility</th></tr>
+        <tr><td><code>GA.RNG</code></td><td>rng.js</td><td>seeded random generator</td></tr>
+        <tr><td><code>GA.Model</code></td><td>model.js</td><td>reaction and network model</td></tr>
+        <tr><td><code>GA.Parser</code></td><td>parser.js</td><td>input file parsing</td></tr>
+        <tr><td><code>GA.SSA</code></td><td>ssa.js</td><td>simulation algorithms and drivers</td></tr>
+        <tr><td><code>GA.Average</code></td><td>average.js</td><td>statistics and TSV export</td></tr>
+        <tr><td><code>GA.Chart</code></td><td>chart.js</td><td>interactive SVG plot</td></tr>
+      </table>
+
+      <h3>Data flow</h3>
+      <pre><code>input text / builder fields
+        │
+        ▼  GA.Parser.parseInput()
+     Network ──► GA.SSA.runSimulationAsync()
+                    │  { header, rows }
+                    ▼  GA.Average.splitRuns / averageRuns
+              ┌─────┴─────┐
+              ▼           ▼
+        GA.Chart.render   rowsToText → downloads</code></pre>
+
+      <p>The algorithms are generator functions: they yield a progress
+      fraction at each grid point and return one cycle's rows. The async driver
+      advances them, updates the progress bar roughly every 30 ms and checks a
+      cancellation flag, so the interface stays responsive even for long runs.
+      Only <code>app.js</code> touches the DOM.</p>
+    </section>
+
+    <section id="api">
+      <h2>Class &amp; function reference</h2>
+
+      <div class="card">
+        <h3>GA.RNG — MT19937</h3>
+        <table>
+          <tr><th>Member</th><th>Description</th></tr>
+          <tr><td><code>new MT19937(seed?)</code></td><td>Seeded generator; integer seeds match Python (abs value), missing seed uses OS entropy.</td></tr>
+          <tr><td><code>seed(value)</code></td><td>Seed from an integer/string via 32-bit word splitting.</td></tr>
+          <tr><td><code>initGenrand(s)</code></td><td>Standard MT19937 state initialisation from one word.</td></tr>
+          <tr><td><code>initByArray(key)</code></td><td>Initialisation from an array of words (Python integer seeding).</td></tr>
+          <tr><td><code>genrandUint32()</code></td><td>Next tempered unsigned 32-bit value.</td></tr>
+          <tr><td><code>random()</code></td><td>Uniform 53-bit float in [0,1), identical to Python's <code>random()</code>.</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>GA.Model — Reaction</h3>
+        <p><code>new Reaction(index, left, right, rate, mu, energy, varT, label)</code>
+        represents one channel. A side is an array of
+        <code>[speciesIndex, coefficient]</code> pairs.</p>
+        <table>
+          <tr><th>Method</th><th>Description</th></tr>
+          <tr><td><code>rateConstant(temp)</code></td><td>Effective rate: constant <code>rate</code>, or <code>mu*exp(-Ea/temp)</code> when <code>varT</code>.</td></tr>
+          <tr><td><code>_factor(xi, c)</code></td><td>Concentration factor for one reactant (falling factorial, power law, or 1).</td></tr>
+          <tr><td><code>propensity(x, temp)</code></td><td>Probability rate of this channel at state <code>x</code>.</td></tr>
+          <tr><td><code>affectsSpecies()</code></td><td>Set of species indices changed by this reaction.</td></tr>
+          <tr><td><code>dependsSpecies()</code></td><td>Set of reactant species this reaction depends on.</td></tr>
+          <tr><td><code>apply(x)</code></td><td>Fire the reaction in place; returns <code>false</code> if reactants are insufficient.</td></tr>
+        </table>
+        <p>Property <code>frac</code> is true when any reactant coefficient is non-integer.</p>
+      </div>
+
+      <div class="card">
+        <h3>GA.Model — Network</h3>
+        <p><code>new Network(species, counts, reactions, tMax, tStep, temp?, hrate?)</code>
+        holds everything needed for a simulation. Properties: <code>nReactions</code>,
+        <code>nSpecies</code>.</p>
+        <table>
+          <tr><th>Method</th><th>Description</th></tr>
+          <tr><td><code>tempAt(t)</code></td><td>Temperature of the linear ramp at time <code>t</code>.</td></tr>
+          <tr><td><code>propensities(x, temp)</code></td><td>Array of all channel propensities.</td></tr>
+          <tr><td><code>dependencyGraph()</code></td><td>For each reaction, itself plus all dependents.</td></tr>
+          <tr><td><code>header()</code></td><td>Tab-separated output header.</td></tr>
+          <tr><td><code>copyCounts()</code></td><td>Fresh copy of initial counts for a new cycle.</td></tr>
+        </table>
+        <p>Helpers: <code>parseSide(text, index, where)</code> and
+        <code>parseReaction(text, index, idx)</code> convert reaction strings
+        into the classes above.</p>
+      </div>
+
+      <div class="card">
+        <h3>GA.Parser</h3>
+        <table>
+          <tr><th>Member</th><th>Description</th></tr>
+          <tr><td><code>parseInput(text)</code></td><td>Parse a complete input file into a <code>Network</code>; throws <code>InputError</code> on malformed input.</td></tr>
+          <tr><td><code>InputError</code></td><td>Error class carrying the parser's diagnostic message.</td></tr>
+          <tr><td><code>Section</code> (internal)</td><td>Token collector: <code>takeNumbers(count)</code> and <code>takeLines(count)</code> mimic the original C++ reads.</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>GA.SSA</h3>
+        <table>
+          <tr><th>Member</th><th>Description</th></tr>
+          <tr><td><code>gillespieDirectGen(net, rng)</code></td><td>Generator for one direct-method cycle; yields progress, returns rows.</td></tr>
+          <tr><td><code>nextReactionGen(net, rng)</code></td><td>Generator for one Gibson–Bruck cycle; same protocol.</td></tr>
+          <tr><td><code>runSimulationSync(net, cycles, method, seed, step)</code></td><td>Run all cycles synchronously; returns <code>{header, rows}</code>.</td></tr>
+          <tr><td><code>runSimulationAsync(net, cycles, method, seed, step, onProgress, shouldCancel)</code></td><td>Non-blocking driver with progress and cancel callbacks; resolves to <code>{header, rows}</code>.</td></tr>
+          <tr><td><code>formatG(v, p?)</code></td><td>Python-style <code>%.6g</code> number formatting.</td></tr>
+          <tr><td><code>MinHeap</code> (internal)</td><td>Heap of <code>[time, index]</code> entries: <code>size()</code>, <code>push()</code>, <code>pop()</code>.</td></tr>
+          <tr><td><code>fillAbsorbed</code>, <code>row</code>, <code>prepare</code>, <code>pickAlgorithm</code> (internal)</td><td>Grid filling, row formatting, run setup and method selection.</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>GA.Average</h3>
+        <table>
+          <tr><th>Method</th><th>Description</th></tr>
+          <tr><td><code>splitRuns(rows)</code></td><td>Split flat rows into cycles wherever time decreases.</td></tr>
+          <tr><td><code>averageRuns(runs)</code></td><td>Return <code>{rows, ncols}</code> with mean and population σ interleaved.</td></tr>
+          <tr><td><code>averagedHeader(header, nSpecies)</code></td><td>Build the averaged TSV header with <code>_sigma</code> columns.</td></tr>
+          <tr><td><code>rowsToText(header, rows, numeric)</code></td><td>Serialise rows as tab-separated text for download.</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>GA.Chart</h3>
+        <table>
+          <tr><th>Member</th><th>Description</th></tr>
+          <tr><td><code>render(container, options)</code></td><td>Draw an SVG chart; options: <code>series</code> (name/color/x/y/sigma), <code>showSigma</code>, <code>xLabel</code>, <code>yLabel</code>. Includes legend toggles and a hover tooltip.</td></tr>
+          <tr><td><code>clear(container)</code></td><td>Restore the empty-state placeholder.</td></tr>
+          <tr><td><code>PALETTE</code></td><td>Ten default series colours.</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>app.js (private UI functions)</h3>
+        <p><code>startRun(mode)</code> reads controls, parses input and starts or
+        cancels a run; <code>onDone(...)</code> stores the result and refreshes
+        all views; <code>renderPlot()</code>, <code>renderStats()</code> and
+        <code>renderDataTable()</code> populate the three result tabs;
+        <code>generateBuilderInput()</code> validates the builder and emits the
+        input file; <code>addSpecies()</code> / <code>removeSpecies()</code> /
+        <code>renderSpecies()</code> manage the species table;
+        <code>initDownloads()</code> wires the Blob downloads;
+        <code>log()</code>, <code>setStatus()</code>, <code>setProgress()</code>,
+        <code>showError()</code> provide feedback. A private <code>state</code>
+        object holds <code>running</code>, <code>cancel</code>, <code>last</code>,
+        <code>mode</code>, <code>selectedSpecies</code> and <code>species</code>.</p>
+        <p class="small">The complete list with parameters is in
+        <a href="api-reference.md">api-reference.md</a>.</p>
+      </div>
+    </section>
+
+    <section id="format">
+      <h2>Input format (summary)</h2>
+      <pre><code>rxn_sp
+3 4                  # reactions, species
+
+initial_parm
+10 0.05              # t_max, output step
+
+initial_conditions
+A   100              # name, initial count (one per species)
+B   0
+C   0
+D   0
+end
+
+rate_constant
+1                    # one per reaction
+2
+3
+end
+
+reaction
+A -&gt; B
+B -&gt; C
+C -&gt; D
+end</code></pre>
+      <table>
+        <tr><th>Section</th><th>Meaning</th></tr>
+        <tr><td><code>rxn_sp</code></td><td>Required: number of reactions and species.</td></tr>
+        <tr><td><code>initial_parm</code></td><td>Required: <code>t_max</code> and optional step (default <code>t_max/100</code>).</td></tr>
+        <tr><td><code>initial_conditions</code></td><td>Required: species names and non-negative counts; defines column order.</td></tr>
+        <tr><td><code>rate_constant</code></td><td>One rate per reaction (unless <code>v_constant</code> is used).</td></tr>
+        <tr><td><code>temp_parm</code></td><td>Optional: initial temperature and heating rate.</td></tr>
+        <tr><td><code>v_constant</code></td><td>Optional: <code>mu Ea</code> per reaction for Arrhenius rates.</td></tr>
+        <tr><td><code>reaction</code></td><td>Required: reaction strings such as <code>2*A + B -&gt; C</code>, fractional <code>0.5 A -&gt; B</code>, source <code>0 -&gt; A</code> or sink <code>A -&gt; 0</code>.</td></tr>
+      </table>
+      <p>Full syntax and validation messages: <a href="input-format.md">input-format.md</a>.</p>
+    </section>
+
+    <section id="repro">
+      <h2>Reproducibility</h2>
+      <p>The parser, reaction model, both algorithms, output formatting,
+      averaging and the seeded RNG are direct ports of the Python modules in
+      the parent project. The same input, method, seed and step produce
+      byte-identical tab-separated output in both implementations; this was
+      checked for both algorithms, fractional/Arrhenius networks and averaged
+      files.</p>
+      <p class="small">Conceptual mapping: <code>model.py→model.js</code>,
+      <code>parser.py→parser.js</code>, <code>ssa.py→ssa.js</code>,
+      <code>average.py→average.js</code>,
+      <code>gui.py</code> and <code>builder.py→app.js</code> + <code>index.html</code>,
+      matplotlib/Tk→<code>chart.js</code>.</p>
+    </section>
+  </main>
+</div>
+</body>
+</html>

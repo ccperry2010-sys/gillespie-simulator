@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gillespie / Next Reaction Simulator</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">G</div>
+      <div>
+        <h1>Gillespie / Next Reaction Simulator</h1>
+        <p>Stochastic chemical kinetics &middot; direct method &amp; Gibson&ndash;Bruck next reaction</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill">No server &middot; No install</span>
+      <a class="pill link" href="docs/index.html" target="_blank" rel="noopener">Help</a>
+      <a class="pill link" href="README.md" target="_blank" rel="noopener">Docs</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ================= SETUP / INPUT ================= -->
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Setup</h2>
+          <p class="subtle">Describe the reaction network and choose how to simulate it.</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="mode-tabs" role="tablist">
+        <button class="tab active" data-mode="file" role="tab">Input file</button>
+        <button class="tab" data-mode="builder" role="tab">Reaction builder</button>
+      </div>
+
+      <!-- ---- input-file mode ---- -->
+      <div id="mode-file" class="mode-view">
+        <div class="field">
+          <div class="field-head">
+            <label for="input-text">Input file contents</label>
+            <div class="inline">
+              <select id="example-select" aria-label="Example network">
+                <option value="decay">Decay chain A&rarr;B&rarr;C&rarr;D</option>
+                <option value="birthdeath">Birth&ndash;death (source / sink)</option>
+                <option value="dimer">Second-order dimerization</option>
+              </select>
+              <button type="button" class="btn small" id="load-example">Load example</button>
+              <label class="btn small file-btn">Open&hellip;<input type="file" id="input-file" accept=".txt,text/plain"></label>
+            </div>
+          </div>
+          <textarea id="input-text" spellcheck="false" rows="15"></textarea>
+          <p class="hint">Paste the original <code>testdata.txt</code> format, or load a file from disk.</p>
+        </div>
+
+        <div class="param-grid">
+          <div class="param">
+            <label for="file-method">Algorithm</label>
+            <select id="file-method">
+              <option value="direct">Gillespie (direct)</option>
+              <option value="nrm">Next reaction (Gibson&ndash;Bruck)</option>
+            </select>
+          </div>
+          <div class="param">
+            <label for="file-cycles">Cycles</label>
+            <input id="file-cycles" type="number" min="1" max="200000" value="10">
+          </div>
+          <div class="param">
+            <label for="file-seed">Seed</label>
+            <input id="file-seed" type="number" value="0">
+          </div>
+          <div class="param">
+            <label for="file-step">Output step <span class="label-note">(blank = from file)</span></label>
+            <input id="file-step" type="text" placeholder="e.g. 0.05">
+          </div>
+          <div class="param">
+            <label for="file-name">Results name</label>
+            <input id="file-name" type="text" value="results">
+          </div>
+        </div>
+
+        <div class="button-row">
+          <button id="file-run" class="btn primary">Run simulation</button>
+          <button id="file-cancel" class="btn" disabled>Cancel</button>
+          <button id="file-download-input" class="btn ghost">Download input</button>
+        </div>
+      </div>
+
+      <!-- ---- reaction-builder mode ---- -->
+      <div id="mode-builder" class="mode-view hidden">
+        <div class="builder-cols">
+          <div class="subcard">
+            <h3>Species <span class="subtle">&amp; initial counts</span></h3>
+            <table class="species-table">
+              <thead><tr><th>Name</th><th>Initial count</th></tr></thead>
+              <tbody id="species-body"></tbody>
+            </table>
+            <div class="inline form-row">
+              <input id="species-name" type="text" placeholder="Name" aria-label="Species name">
+              <input id="species-count" type="text" placeholder="Count" aria-label="Initial count">
+              <button type="button" class="btn small" id="species-add">Add / Update</button>
+              <button type="button" class="btn small" id="species-remove">Remove</button>
+            </div>
+            <p class="hint">Click a row to select it. Removing a species also drops reactions that use it.</p>
+          </div>
+          <div class="subcard">
+            <h3>Reactions <span class="subtle">&amp; rates</span></h3>
+            <textarea id="builder-reactions" spellcheck="false" rows="7">A -> B
+B -> C
+C -> D</textarea>
+            <label class="mini-label" for="builder-rates">Rate constants (comma / space separated)</label>
+            <input id="builder-rates" type="text" value="1, 2, 3">
+            <p class="hint" id="builder-rxn-count"></p>
+          </div>
+        </div>
+
+        <div class="param-grid">
+          <div class="param">
+            <label for="builder-method">Algorithm</label>
+            <select id="builder-method">
+              <option value="direct">Gillespie (direct)</option>
+              <option value="nrm">Next reaction (Gibson&ndash;Bruck)</option>
+            </select>
+          </div>
+          <div class="param">
+            <label for="builder-tmax">t_max</label>
+            <input id="builder-tmax" type="text" value="10">
+          </div>
+          <div class="param">
+            <label for="builder-step">Output step</label>
+            <input id="builder-step" type="text" value="0.05">
+          </div>
+          <div class="param">
+            <label for="builder-cycles">Cycles</label>
+            <input id="builder-cycles" type="number" min="1" max="200000" value="10">
+          </div>
+          <div class="param">
+            <label for="builder-seed">Seed</label>
+            <input id="builder-seed" type="number" value="0">
+          </div>
+          <div class="param">
+            <label for="builder-name">Results name</label>
+            <input id="builder-name" type="text" value="builder_results">
+          </div>
+        </div>
+
+        <details class="generated">
+          <summary>Generated input file (preview)</summary>
+          <pre id="builder-preview"></pre>
+        </details>
+
+        <div class="button-row">
+          <button id="builder-run" class="btn primary">Write input &amp; Run</button>
+          <button id="builder-cancel" class="btn" disabled>Cancel</button>
+          <button id="builder-download-input" class="btn ghost">Download input</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULTS ================= -->
+    <section class="panel output-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Results</h2>
+          <p class="subtle">Trajectories, averaged statistics and raw data.</p>
+        </div>
+        <div class="downloads">
+          <button id="download-raw" class="btn small" disabled>&darr; Results .txt</button>
+          <button id="download-avg" class="btn small" disabled>&darr; Averages .txt</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="result-tabs" role="tablist">
+        <button class="tab active" data-result="plot" role="tab">Plot</button>
+        <button class="tab" data-result="data" role="tab">Data</button>
+        <button class="tab" data-result="log" role="tab">Log</button>
+      </div>
+
+      <div id="result-plot" class="result-view">
+        <div class="plot-toolbar">
+          <label for="plot-mode">Show</label>
+          <select id="plot-mode">
+            <option value="auto">Auto (mean &plusmn; &sigma;)</option>
+            <option value="avg">Mean &plusmn; &sigma;</option>
+            <option value="all">All cycles</option>
+            <option value="single">Single cycle</option>
+          </select>
+          <select id="plot-cycle" class="hidden" aria-label="Cycle"></select>
+          <label class="check"><input type="checkbox" id="show-sigma" checked> Error bars</label>
+        </div>
+        <div id="chart" class="chart">
+          <div class="chart-empty">Run a simulation to see the trajectories.</div>
+        </div>
+      </div>
+
+      <div id="result-data" class="result-view hidden">
+        <div id="stats" class="stats"></div>
+        <div class="table-scroll"><table id="data-table"></table></div>
+        <p class="hint" id="data-note"></p>
+      </div>
+
+      <div id="result-log" class="result-view hidden">
+        <div id="log" class="log"></div>
+      </div>
+
+      <div class="run-status">
+        <div class="progress"><div id="progress-bar"></div></div>
+        <span id="status">Ready.</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+  <script src="js/rng.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/ssa.js"></script>
+  <script src="js/average.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+rxn_sp
+3 3
+
+
+initial_parm
+100
+200
+end
+
+
+
+initial_conditions
+A	50
+B	100
+C	0
+
+end
+
+
+
+rate_constant
+1
+0.005
+0.5
+end
+
+
+
+reaction
+A -> 2*A
+A + B -> 2*B
+B -> C
+
+
+end
+
+        

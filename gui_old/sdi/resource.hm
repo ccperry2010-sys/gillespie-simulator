@@ -1,0 +1,5 @@
+// Microsoft Developer Studio generated Help ID include file.
+// Used by sdi.rc
+//
+#define HIDC_GIBSON                     0x806603f2    // IDD_Page_2
+#define HIDC_GILLESPIE                  0x806603f1    // IDD_Page_2

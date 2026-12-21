@@ -1,0 +1,102 @@
+rxn_sp
+25 26
+
+
+initial_parm
+200
+10
+end
+
+
+
+initial_conditions
+A	1000
+B	0
+C	0
+D	0
+E	0
+F	0
+G	0
+H	0
+I	0
+J	0
+K	0
+L	0
+M	0
+N	0
+OA	0
+PA	0
+QA	0
+RA	0
+SA	0
+TA	0
+UA	0
+VA	0
+WA	0
+XA	0
+YA	0
+ZA	0
+end
+
+
+
+rate_constant
+0.26
+0.25
+0.24
+0.23
+0.22
+0.21
+0.20
+0.219
+0.018
+0.17
+0.16
+0.15
+0.14
+0.13
+0.12
+0.11
+0.10
+0.9
+0.8
+0.7
+0.6
+0.5
+0.4
+0.3
+0.1
+end
+
+
+
+reaction
+A -> B
+B -> C
+C -> D
+D -> E
+E -> F
+F -> G
+G -> H
+H -> I
+I -> J
+J -> K
+K -> L
+L -> M
+M -> N
+N -> OA
+OA -> PA
+PA -> QA
+QA-> RA
+RA -> SA
+SA -> TA
+TA -> UA
+UA -> VA
+VA -> WA
+WA -> XA
+XA -> YA
+YA -> ZA
+
+end
+
+        
