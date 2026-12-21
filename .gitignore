@@ -1,0 +1,6 @@
+# macOS Finder metadata
+.DS_Store
+**/.DS_Store
+
+# Locally generated release archives (published as GitHub Release assets)
+release/*.zip
