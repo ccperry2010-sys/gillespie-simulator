@@ -39,6 +39,7 @@
       'reaction', '2 A -> B', 'B -> 0', 'end', ''
     ].join('\n')
   };
+  EXAMPLES.lacoperon = GA.LAC_OPERON_EXAMPLE;
 
   /* ------------------------------ helpers ---------------------------- */
   function log(text, cls) {
@@ -124,8 +125,12 @@
   /* ---------------------------- input mode --------------------------- */
   function loadExample(key) {
     $('input-text').value = EXAMPLES[key] || EXAMPLES.decay;
-    $('file-name').value = key === 'decay' ? 'results' :
-      key === 'birthdeath' ? 'birthdeath_results' : 'dimer_results';
+    $('file-name').value = {
+      decay: 'results',
+      birthdeath: 'birthdeath_results',
+      dimer: 'dimer_results',
+      lacoperon: 'lac_operon_results'
+    }[key] || 'results';
   }
 
   function initInputMode() {

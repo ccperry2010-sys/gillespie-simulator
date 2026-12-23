@@ -30,6 +30,11 @@ The full functionality of the Python program, ported to JavaScript:
     constants, t_max / step / cycles / seed), with a live preview of the
     generated input file and cascade removal of reactions when a species is
     removed.
+* Four built-in examples in the **Input file** tab: decay chain
+  (`A→B→C→D`), birth–death source/sink, second-order dimerization, and a
+  **lac operon** model (`lac_operon.txt`, 78 reactions, 68 species) featuring
+  LacI/inducer/operator regulation and a **55-step consecutive transcription
+  elongation chain** `T1 → T2 → … → T56` before mRNA release.
 * Interactive SVG plot: legend toggles, hover tooltip, and view modes
   *Auto (mean ± σ)*, *Mean ± σ*, *All cycles* and *Single cycle*.
 * Results table, run statistics/log, and downloads of raw results, averaged
